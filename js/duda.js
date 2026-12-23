@@ -137,12 +137,11 @@ linha(a[1], gsap.timeline({ delay: cel ? 0 : .25, scrollTrigger: st(a[1]) }).fro
 linha(a[2], gsap.timeline({ delay: cel ? 0 : .5, scrollTrigger: st(a[2]) }).from(".pas", { y: 130, autoAlpha: 0, duration: .5, ease: "power3.out" }).fromTo(".fr", { rotationX: -62 }, { rotationX: 0, duration: .9, ease: "bounce.out" }, "-=.1").from(".papel", { yPercent: -55, rotation: 9, duration: .55, ease: "power2.in" }, "<").from([a[2].children[1], a[2].children[2]], { y: 24, autoAlpha: 0, stagger: .1, duration: .4 }, "-=.6"));
 
 /* ---------- sobre ---------- */
-$$("#x li").forEach(li => li.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4 C9 9 15 15 20 20" /><path d="M20 4 C15 10 9 14 4 20"/></svg>'));
-gsap.set("#x path", { attr: { fill: "none", stroke: "#D41C7E", "stroke-width": 5.5, "stroke-linecap": "round" } });
+$$("#x li").forEach(li => li.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#D41C7E" d="M8.51 49.67 C12.39 53.57 30.73 50.03 39.21 62.69 C44.21 70.17 43.65 80.14 44.45 88.68 C44.61 90.42 44.70 92.57 45.15 94.24 C45.83 96.81 48.82 99.28 51.00 97.38 C55.22 93.69 52.35 72.00 61.83 60.57 C70.82 49.72 88.01 51.25 91.49 44.99 C85.96 42.77 71.29 46.37 65.39 42.56 C62.70 40.82 60.73 38.23 59.53 35.29 C56.39 27.58 54.85 8.61 51.44 3.63 C50.05 1.61 47.23 1.51 45.91 3.31 C44.65 5.03 44.23 21.06 43.25 25.21 C42.42 28.68 39.49 34.57 37.29 37.36 C28.64 48.31 12.11 44.37 8.51 49.67 Z"/></svg>'));
 gsap.from(".aba", { yPercent: 130, ease: "none", scrollTrigger: { trigger: ".pasta", start: "top 95%", end: "top 55%", scrub: .5 } });
 gsap.from(".eu img", { y: 420, rotation: 16, ease: "none", scrollTrigger: { trigger: ".eu", start: "top 90%", end: cel ? "top 30%" : "top 12%", scrub: .6 } });
 SplitText.create(".txt > p", { type: "lines", mask: "lines", autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 110, duration: .8, stagger: .07, ease: "power3.out", scrollTrigger: st(".txt", { start: "top 70%" }) }) });
-gsap.timeline({ scrollTrigger: st("#x", { start: "top 86%" }) }).from("#x path", { drawSVG: "0%", duration: .22, stagger: .11, ease: "none" }).from("#x li", { x: 26, opacity: 0, duration: .35, stagger: .22 }, 0);
+gsap.timeline({ scrollTrigger: st("#x", { start: "top 86%" }) }).from("#x path", { scale: 0, rotation: -120, svgOrigin: "50 50", duration: .5, stagger: .22, ease: "back.out(2.4)" }).from("#x li", { x: 26, opacity: 0, duration: .35, stagger: .22 }, 0);
 
 /* ---------- final ---------- */
 const formas = $$(".ar path").map(p => p.getAttribute("d")), cores = ["#FF85BC", "#E7E253", "#CBCBFF", "#624FB3", "#EFECDC"];
