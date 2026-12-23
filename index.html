@@ -12,7 +12,8 @@
 <style>
 @font-face{font-family:Alte;src:url(fonts/alte-regular.woff2);font-weight:400;font-display:swap}
 @font-face{font-family:Alte;src:url(fonts/alte-bold.woff2);font-weight:700;font-display:swap}
-@font-face{font-family:"Patrick Hand";src:url(fonts/patrick-hand.woff2);font-display:swap}
+/* Pangolin (SIL OFL) estreitada, próxima da Corsair PE */
+@font-face{font-family:Ticket;src:url(fonts/ticket.woff2);font-display:swap}
 /* paleta oficial da Duda; --fundo é o roxo dela escurecido, só para texto sobre rosa e amarelo */
 :root{color-scheme:light;--pink:#F2389B;--rosa:#FF85BC;--roxo:#614FB3;--fundo:#3F2E8A;--lilas:#BCBDF5;--amarelo:#E7E253;--creme:#F0EEDF;--g:clamp(18px,4.5vw,64px)}
 *{box-sizing:border-box;min-width:0}
@@ -46,7 +47,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--fundo);outline-offset:4px
 .diz h1{font-weight:400;font-size:clamp(21px,2.15vw,31px);line-height:1.16;letter-spacing:-.025em;margin-bottom:24px}
 .diz .btn{margin:0 8px 10px 0}
 .ticket{position:absolute;z-index:4;right:calc(var(--g) + 1vw);top:38%;width:clamp(190px,23vw,330px);rotate:5deg}
-.ticket svg{width:100%;overflow:visible}.ticket p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:400 clamp(17px,2.08vw,30px)/1.06 "Patrick Hand",Alte,sans-serif;-webkit-text-stroke:.045em currentColor;stroke-linejoin:round;letter-spacing:.02em;color:var(--roxo);text-transform:uppercase}
+.ticket svg{width:100%;overflow:visible}.ticket p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:400 clamp(17px,2.2vw,32px)/1.1 Ticket,Alte,sans-serif;-webkit-text-stroke:.07em currentColor;stroke-linejoin:round;letter-spacing:.035em;color:var(--roxo);text-transform:uppercase}
 .hf{position:absolute;z-index:3}.hf1{right:7%;bottom:17%;width:clamp(70px,10vw,150px)}.hf2{left:6%;top:33%;width:clamp(56px,7vw,104px)}.hf3{right:27%;top:31%;width:clamp(44px,5.4vw,84px)}
 .fita{position:absolute;z-index:5;left:0;right:0;bottom:0;background:var(--lilas);color:var(--roxo);overflow:hidden;white-space:nowrap;font-size:clamp(20px,2.4vw,32px);line-height:1;padding:14px 0 16px}
 .trilho{display:inline-flex;will-change:transform}.trilho span{padding-right:.32em}
@@ -54,7 +55,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--fundo);outline-offset:4px
 .nome{--w:91vw;top:66px}.let .o{stroke-width:.5}.diz{left:var(--g);right:var(--g);width:auto;top:calc(66px + 15.5vw + 22px);bottom:auto;text-align:center}
 .diz h1{font-size:clamp(19px,5.3vw,23px);margin:0 auto 16px;max-width:21em}.diz .btn{font-size:16px;padding:10px 19px;min-height:48px;margin:0 3px 6px}
 .foto{--w:min(82vw,49svh)}.flor{--w:min(118vw,66svh);bottom:0}
-.ticket{top:auto;bottom:88px;right:10px;width:41vw;max-width:200px}.ticket p{font-size:min(3.75vw,18px)}
+.ticket{top:auto;bottom:88px;right:10px;width:41vw;max-width:200px}.ticket p{font-size:min(3.9vw,19px)}
 .hf1{display:none}.hf2{top:auto;bottom:31%;left:3%}.hf3{right:9%;top:auto;bottom:37%}.cur b{left:auto;right:4px;top:30px}}
 </style>
 <header class="hero" id="topo">
