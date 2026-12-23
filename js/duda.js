@@ -2,7 +2,7 @@
    As animações rodam também com "movimento reduzido" ligado, a pedido.
    O botão "Pausar movimento" no rodapé para tudo o que se repete sozinho. */
 {
-gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, MorphSVGPlugin, Draggable, InertiaPlugin, Physics2DPlugin, CustomEase);
+gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, MorphSVGPlugin, Draggable, InertiaPlugin, CustomEase);
 ScrollTrigger.config({ ignoreMobileResize: true });
 CustomEase.create("cola", "M0,0 C0.16,0 0.2,1.12 0.46,1.06 0.66,1.01 0.7,1 1,1"); // adesivo assentando
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -68,21 +68,17 @@ gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "+=110
 /* ---------- iguais viram únicos ---------- */
 const frase = SplitText.create(".igual h2", { type: "words", wordsClass: "w", ignore: ".circ", aria: "none" });
 const quad = $$(".q");
-const ig = gsap.timeline({ scrollTrigger: { trigger: ".igual", start: "top top", end: "+=190%", pin: true, scrub: .7 } });
-const meio = Math.max(1, frase.words.length - 3);
-ig.fromTo(frase.words.slice(0, meio), { opacity: .22 }, { opacity: 1, duration: .3, stagger: .1, ease: "none" }, 0)
-  .fromTo(".circ", { opacity: .22 }, { opacity: 1, duration: .3 }, 1.7)
-  .from(".circ path", { drawSVG: "0%", duration: .9, ease: "power1.inOut" }, 1.75)
-  .fromTo(frase.words.slice(meio), { opacity: .22 }, { opacity: 1, duration: .3, stagger: .1 }, 2.3)
-  .from(".igual p", { autoAlpha: 0, y: 26, duration: .5 }, 2.7);
+const ig = gsap.timeline({ scrollTrigger: { trigger: ".igual", start: "top 45%", toggleActions: "play none none reverse" } });
+ig.from(frase.words, { opacity: 0, y: 22, duration: .3, stagger: .018, ease: "power2.out" }, 0)
+  .from(".circ", { opacity: 0, duration: .2 }, .3)
+  .from(".circ path", { drawSVG: "0%", duration: .45, ease: "power2.inOut" }, .5)
+  .from(".igual p", { autoAlpha: 0, y: 20, duration: .35 }, .5);
 quad.forEach((p, i) => {
-  const t = 1.05 + [5, 0, 8, 3, 10, 1, 6, 11, 2, 7, 4, 9][i] * .13;
-  ig.to(p, { morphSVG: { shape: p.dataset.to, type: "rotational" }, fill: p.dataset.c, duration: .75, ease: "back.out(1.4)" }, t)
-    .to(p.parentNode, { rotation: i % 2 ? 24 : -20, transformOrigin: "50% 50%", duration: 1.3, ease: "power1.out" }, t);
+  const t = .3 + [5, 0, 8, 3, 10, 1, 6, 11, 2, 7, 4, 9][i] * .035;
+  ig.to(p, { morphSVG: { shape: p.dataset.to, type: "rotational" }, fill: p.dataset.c, duration: .45, ease: "back.out(1.7)" }, t)
+    .to(p.parentNode, { rotation: i % 2 ? 24 : -20, transformOrigin: "50% 50%", duration: .6, ease: "back.out(1.6)" }, t);
   loop(gsap.to(p, { scale: .9, transformOrigin: "50% 50%", duration: 1.1 + i % 4 * .2, ease: "sine.inOut", repeat: -1, yoyo: true, delay: i * .1 }));
 });
-gsap.from(quad.map(q => q.parentNode.parentNode)[0], { yPercent: 18, scale: .86, transformOrigin: "50% 100%", ease: "none", scrollTrigger: { trigger: ".igual", start: "top 90%", end: "top top", scrub: true } });
-ig.to({}, { duration: .4 });
 
 /* ---------- mundos: o símbolo de cada marca engole a tela ---------- */
 const abre = SplitText.create(".abre h2", { type: "words,chars", aria: "auto" });
@@ -127,39 +123,28 @@ tr.addEventListener("scroll", () => { inc(gsap.utils.clamp(-9, 9, (ux - tr.scrol
 const anda = d => tr.scrollBy({ left: d * Math.min(tr.clientWidth * .75, 640), behavior: "smooth" });
 $("#prox").onclick = () => anda(1); $("#ant").onclick = () => anda(-1);
 
-/* ---------- serviços: janela abre, post-it cola, pasta fecha ---------- */
+/* ---------- serviços: as três janelas abrem em sequência ---------- */
 const st = (el, x = {}) => ({ trigger: el, start: "top 76%", toggleActions: "play none none reverse", ...x });
 gsap.fromTo(".bor", { yPercent: 14 }, { yPercent: -16, ease: "none", scrollTrigger: { trigger: ".serv", start: "top bottom", end: "bottom top", scrub: true } });
 const linha = (el, tl) => tl.fromTo($(".sel", el), { "--s": "0%" }, { "--s": "100%", duration: .8, ease: "steps(14)" }, "-=.1");
 let a = $$(".sv");
-linha(a[0], gsap.timeline({ scrollTrigger: st(a[0]) }).from(".jan", { scaleX: .04, scaleY: .02, autoAlpha: 0, transformOrigin: "10% 0%", duration: .55, ease: "power4.out" }).from(".jan blockquote", { autoAlpha: 0, y: 14, duration: .3 }, "-=.2").from([a[0].children[1], a[0].children[2]], { y: 24, autoAlpha: 0, stagger: .1, duration: .4 }, "-=.1"));
-linha(a[1], gsap.timeline({ delay: cel ? 0 : .25, scrollTrigger: st(a[1]) }).from(".post", { rotationX: -115, y: -120, autoAlpha: 0, duration: .5, ease: "power2.in" }).to(".post", { rotationX: 24, duration: .16, ease: "power2.out" }).to(".post", { rotationX: 0, duration: .7, ease: "elastic.out(1,.4)" }).from([a[1].children[1], a[1].children[2]], { y: 24, autoAlpha: 0, stagger: .1, duration: .4 }, "-=.6"));
-linha(a[2], gsap.timeline({ delay: cel ? 0 : .5, scrollTrigger: st(a[2]) }).from(".pas", { y: 130, autoAlpha: 0, duration: .5, ease: "power3.out" }).fromTo(".fr", { rotationX: -62 }, { rotationX: 0, duration: .9, ease: "bounce.out" }, "-=.1").from(".papel", { yPercent: -55, rotation: 9, duration: .55, ease: "power2.in" }, "<").from([a[2].children[1], a[2].children[2]], { y: 24, autoAlpha: 0, stagger: .1, duration: .4 }, "-=.6"));
+a.forEach((el, i) => linha(el, gsap.timeline({ delay: cel ? 0 : i * .18, scrollTrigger: st(el) })
+  .from($(".jan", el), { scaleX: .04, scaleY: .02, autoAlpha: 0, transformOrigin: "10% 0%", duration: .55, ease: "power4.out" })
+  .from($("blockquote", el), { autoAlpha: 0, y: 14, duration: .3 }, "-=.2")
+  .from([el.children[1], el.children[2]], { y: 24, autoAlpha: 0, stagger: .1, duration: .4 }, "-=.1")));
 
 /* ---------- sobre ---------- */
-$$("#x li").forEach(li => li.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#D41C7E" d="M8.51 49.67 C12.39 53.57 30.73 50.03 39.21 62.69 C44.21 70.17 43.65 80.14 44.45 88.68 C44.61 90.42 44.70 92.57 45.15 94.24 C45.83 96.81 48.82 99.28 51.00 97.38 C55.22 93.69 52.35 72.00 61.83 60.57 C70.82 49.72 88.01 51.25 91.49 44.99 C85.96 42.77 71.29 46.37 65.39 42.56 C62.70 40.82 60.73 38.23 59.53 35.29 C56.39 27.58 54.85 8.61 51.44 3.63 C50.05 1.61 47.23 1.51 45.91 3.31 C44.65 5.03 44.23 21.06 43.25 25.21 C42.42 28.68 39.49 34.57 37.29 37.36 C28.64 48.31 12.11 44.37 8.51 49.67 Z"/></svg>'));
+$$("#x li").forEach(li => li.insertAdjacentHTML("afterbegin", '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#614FB3" d="M8.51 49.67 C12.39 53.57 30.73 50.03 39.21 62.69 C44.21 70.17 43.65 80.14 44.45 88.68 C44.61 90.42 44.70 92.57 45.15 94.24 C45.83 96.81 48.82 99.28 51.00 97.38 C55.22 93.69 52.35 72.00 61.83 60.57 C70.82 49.72 88.01 51.25 91.49 44.99 C85.96 42.77 71.29 46.37 65.39 42.56 C62.70 40.82 60.73 38.23 59.53 35.29 C56.39 27.58 54.85 8.61 51.44 3.63 C50.05 1.61 47.23 1.51 45.91 3.31 C44.65 5.03 44.23 21.06 43.25 25.21 C42.42 28.68 39.49 34.57 37.29 37.36 C28.64 48.31 12.11 44.37 8.51 49.67 Z"/></svg>'));
 gsap.from(".aba", { yPercent: 130, ease: "none", scrollTrigger: { trigger: ".pasta", start: "top 95%", end: "top 55%", scrub: .5 } });
 gsap.from(".eu img", { y: 420, rotation: 16, ease: "none", scrollTrigger: { trigger: ".eu", start: "top 90%", end: cel ? "top 30%" : "top 12%", scrub: .6 } });
 SplitText.create(".txt > p", { type: "lines", mask: "lines", autoSplit: true, onSplit: s => gsap.from(s.lines, { yPercent: 110, duration: .8, stagger: .07, ease: "power3.out", scrollTrigger: st(".txt", { start: "top 70%" }) }) });
 gsap.timeline({ scrollTrigger: st("#x", { start: "top 86%" }) }).from("#x path", { scale: 0, rotation: -120, svgOrigin: "50 50", duration: .5, stagger: .22, ease: "back.out(2.4)" }).from("#x li", { x: 26, opacity: 0, duration: .35, stagger: .22 }, 0);
 
 /* ---------- final ---------- */
-const formas = $$(".ar path").map(p => p.getAttribute("d")), cores = ["#FF85BC", "#E7E253", "#CBCBFF", "#624FB3", "#EFECDC"];
-const festa = (x, y, n) => {
-  const f = $("#fogo");
-  for (let i = 0; i < n; i++) {
-    f.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 100 100"><path d="${gsap.utils.random(formas)}" fill="${cores[i % 5]}"/></svg>`);
-    const e = f.lastElementChild;
-    gsap.set(e, { left: x - 22, top: y - 22, scale: gsap.utils.random(.4, 1.5) });
-    gsap.to(e, { duration: 2.6, physics2D: { velocity: gsap.utils.random(380, cel ? 780 : 1150), angle: gsap.utils.random(-155, -25), gravity: 1050 }, rotation: gsap.utils.random(-540, 540), ease: "none", onComplete: () => e.remove() });
-  }
-};
 gsap.timeline({ scrollTrigger: { trigger: ".bora", start: "top 74%", toggleActions: "play none none reverse" } })
   .from(".bc path", { scale: 0, transformOrigin: "50% 50%", duration: .6, stagger: .02, ease: "back.out(1.6)" })
   .from(".bf path", { scale: 0, y: 22, rotation: -34, transformOrigin: "50% 100%", duration: .6, stagger: .06, ease: "back.out(2.4)" }, .2)
   .from(".bora > .sh svg", { scale: 0, rotation: -180, duration: .7, stagger: .15, ease: "back.out(3)" }, .8);
-ScrollTrigger.create({ trigger: "#zap", start: "top 88%", once: true, onEnter: () => { const b = $("#zap"), f = $(".fim").getBoundingClientRect(), r = b.getBoundingClientRect(); festa(r.left + r.width / 2, r.top - f.top, cel ? 22 : 40); } });
-$("#zap").addEventListener("pointerenter", () => { const f = $(".fim").getBoundingClientRect(), r = $("#zap").getBoundingClientRect(); festa(r.left + r.width / 2, r.top - f.top, 12); });
 loop(gsap.to(".bora .sh path", { scale: .62, svgOrigin: "50 50", duration: .9, repeat: -1, yoyo: true, ease: "sine.inOut", stagger: .4 }));
 $$(".ar").forEach((e, i) => {
   loop(gsap.to($("path", e), { rotation: i % 2 ? 360 : -360, svgOrigin: "50 50", duration: 16 + i * 3, repeat: -1, ease: "none" }));
